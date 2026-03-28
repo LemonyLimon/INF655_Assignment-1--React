@@ -1,51 +1,52 @@
-import Greeting from './Greeting';
-import UserInfo from './UserInfo';
-import Counter from './Counter';
-import TaskForm from './TaskForm';
+import React, { useState } from 'react';
+import Greeting from './components/Greeting';
+import UserInfo from './components/UserInfo';
+import TaskForm from './components/TaskForm';
+import TaskComponent from './components/TaskComponent';
+
+const appStyles = {
+  backgroundColor: '#59797d', 
+  color: '#c4c1ff', 
+  fontFamily: 'Georgia, serif',
+  fontSize: '20px',
+  textAlign: 'center',        
+  minHeight: '100vh',   
+  width: '100vw',
+  padding: '20px',
+  lineHeight: '1.6'
+};
+
 
 function App() {
-  // Task 3: Array of 5 tasks for the list
-  const taskList = ["Sing Off Key", "Walk Ori", "Practice React", "Plan Next Getaway", "Read a Book"];
+  const [tasks, setTasks] = useState([
+    { id: 1, name: 'Buy groceries', desc: 'Milk and eggs' },
+    { id: 2, name: 'Midterm project', desc: 'Complete React tasks' }
+  ]);
 
-  // Task 4: Function to show an alert
-  const handleAlert = () => {
-    alert("Hello from Melanie's React App!");
+  const addTask = (newTask) => {
+    setTasks([...tasks, newTask]);
+  };
+
+  const deleteTask = (id) => {
+    if (window.confirm("Are you sure you want to delete this task?")) {
+      setTasks(tasks.filter(task => task.id !== id));
+    }
   };
 
   return (
-    <div style={{ 
-      display: 'flex', 
-      flexDirection: 'column', 
-      alignItems: 'center', 
-      justifyContent: 'center',
-      textAlign: 'center', 
-      minHeight: '100vh',
-      width: '100vw',
-      padding: '20px' ,
-      backgroundColor: '#3cb371'
-    }}>
-      {/*Rendering Greeting twice with different usernames */}
-      <Greeting username="Margaret Owen" />
-      <Greeting username="Samantha Sotto Yambao" />
+    <div className="App" style={appStyles}> 
       
-      {/* Render the Counter component */}
-      <Counter />
-
-      {/*Display a list of tasks using .map() and unique keys */}
-      <div style={{ margin: '20px' }}>
-        <h3>My Weekly Tasks:</h3>
-        <ul style={{ listStyleType: 'none', padding: 0 }}>
-          {taskList.map((task, index) => (
-            <li key={index}>- {task}</li>
-          ))}
-        </ul>
+      
+      <Greeting username="Melanie" />
+      <UserInfo name="Melanie Caines" profession="Territory Sales Manager" />
+      
+      <hr style={{ margin: '20px 0' }} />
+      
+      <div className="task-section" style={{ marginTop: '20px' }}>
+        <TaskForm addTask={addTask} />
+        <TaskComponent tasks={tasks} deleteTask={deleteTask} />
       </div>
 
-      {/* Passing the handleAlert function as a prop to UserInfo */}
-      <UserInfo handleClick={handleAlert} />
-
-      {/* Rendering the TaskForm component */}
-      <TaskForm />
     </div>
   );
 }
